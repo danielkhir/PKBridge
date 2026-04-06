@@ -120,15 +120,15 @@ public class PKMSummary : EntitySummary
         this.Move3 = ToSlug(base.Move3);
         this.Move4 = ToSlug(base.Move4);
         this.HeldItem = ToSlug(base.HeldItem);
-        this.Ball = ToSlug(base.Ball);
-        this.Form = ToSlug(ShowdownParsing.GetStringFromForm(base.Form, strings, base.Entity.Species, base.Entity.Context));
+        this.Ball = ToSlug(base.Ball, "Ball");
+        this.Form = ToSlug(ShowdownParsing.GetStringFromForm(base.Form, strings, base.Entity.Species, base.Entity.Context), "Form");
         this.FormID = base.Form;
         this.FullSlug = ToSlug($"{this.Species}-{this.Form}");
         this.EVTotal = base.Entity.EVTotal;
         this.IVTotal = base.Entity.IVTotal;
         this.SaveID = saveID;
     }
-    static string ToSlug(string input)
+    static string ToSlug(string input, string attr = "")
     {
         if (string.IsNullOrWhiteSpace(input)) return "none";
         string str = input.ToLower().Trim();
@@ -144,7 +144,22 @@ public class PKMSummary : EntitySummary
         str = Regex.Replace(str, @"-+", "-");
 
         // remove suffixes
-        str = Regex.Replace(str, @"-(ball|none)$", "");
+        str = Regex.Replace(str, @"-(none)$", "");
+
+        // extra cleaning
+        if (attr == "Ball")
+        {
+            str = Regex.Replace(str, @"-(ball)$", "");
+        }
+        if (attr == "Form")
+        {
+            str = Regex.Replace(str, @"-(wings|mane)$", "");
+            str = Regex.Replace(str, @"\?$", "question");
+            str = Regex.Replace(str, @"\!$", "exclamation");
+            str = Regex.Replace(str, @"^f$", "-female");
+            str = Regex.Replace(str, @"(totem)$", "none");
+            str = Regex.Replace(str, @"(pokeball)$", "poke-ball");
+        }
         return str;
     }
 

@@ -58,10 +58,10 @@ void ExportToDb(List<PKMRecord> pkmRecords, SaveRecord saveRecord, string dbPath
     connection.Execute(Queries.CreatePkmsTable);
 
     using var transaction = connection.BeginTransaction();
-    connection.Execute(Queries.TruncSaves, transaction);
+    // connection.Execute(Queries.TruncSaves, transaction);
     connection.Execute(Queries.InsertSaves, saveRecord, transaction);
 
-    connection.Execute(Queries.TruncPkmns, transaction);
+    // connection.Execute(Queries.TruncPkmns, transaction);
     connection.Execute(Queries.InsertPkmns, pkmRecords, transaction);
     transaction.Commit();
 
