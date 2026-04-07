@@ -147,10 +147,10 @@ public class PKMSummary : EntitySummary
         str = Regex.Replace(str, @"-(none)$", "");
 
         // extra cleaning
-        if (attr == "Ball")
-        {
-            str = Regex.Replace(str, @"-(ball)$", "");
-        }
+        // if (attr == "Ball")
+        // {
+        //     str = Regex.Replace(str, @"-(ball)$", "");
+        // }
         if (attr == "Form")
         {
             str = Regex.Replace(str, @"-(wings|mane)$", "");
